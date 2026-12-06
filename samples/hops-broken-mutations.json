@@ -1,0 +1,50 @@
+{
+  "hops": [
+    {
+      "name": "proxy-mutates-tracestate",
+      "incoming": [
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+        ],
+        [
+          "tracestate",
+          "a=one"
+        ]
+      ],
+      "outgoing": [
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+        ],
+        [
+          "tracestate",
+          "a=two"
+        ]
+      ]
+    },
+    {
+      "name": "sampled-flip-same-parent",
+      "incoming": [
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-03"
+        ],
+        [
+          "tracestate",
+          "a=one,b=two"
+        ]
+      ],
+      "outgoing": [
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00"
+        ],
+        [
+          "tracestate",
+          "b=two,a=one,c=three"
+        ]
+      ]
+    }
+  ]
+}

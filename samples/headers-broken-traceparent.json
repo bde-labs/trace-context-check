@@ -1,0 +1,12 @@
+{
+  "headers": [
+    [
+      "TraceParent",
+      "00-4BF92F3577B34DA6A3CE929D0E0E4736-0000000000000000-01"
+    ],
+    [
+      "tracestate",
+      "rojo=00f067aa0ba902b7"
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+for module in trace_context_check trace_context_check.cli; do
+  for sample in headers-valid-l1 headers-truncation; do
+    python3 -B -m "$module" headers "samples/$sample.json" >/dev/null
+  done
+  python3 -B -m "$module" hops --level 2 samples/hops-valid-chain.json >/dev/null
+  for sample in headers-level2-drift headers-broken-traceparent; do
+    status=0
+    python3 -B -m "$module" headers "samples/$sample.json" >/dev/null || status=$?
+    test "$status" -eq 1
+  done
+  status=0
+  python3 -B -m "$module" hops --level 2 samples/hops-broken-mutations.json >/dev/null || status=$?
+  test "$status" -eq 1
+  status=0
+  python3 -B -m "$module" headers samples/bad-schema.json >/dev/null 2>&1 || status=$?
+  test "$status" -eq 2
+done
+python3 -B -m trace_context_check headers samples/headers-valid-l1.json --json | python3 -B -c 'import json, sys; json.load(sys.stdin)'
+python3 -B -m trace_context_check hops --level 2 samples/hops-valid-chain.json --json | python3 -B -c 'import json, sys; json.load(sys.stdin)'
+test -z "$(find . \( -name __pycache__ -o -name '*.pyc' \) -print -quit)"

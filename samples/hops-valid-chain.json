@@ -1,0 +1,50 @@
+{
+  "hops": [
+    {
+      "name": "edge-downgrade",
+      "incoming": [
+        [
+          "traceparent",
+          "cc-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-03-future-ext"
+        ],
+        [
+          "tracestate",
+          "congo=old"
+        ]
+      ],
+      "outgoing": [
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-03"
+        ],
+        [
+          "tracestate",
+          "rojo=one,congo=old"
+        ]
+      ]
+    },
+    {
+      "name": "worker-update",
+      "incoming": [
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-03"
+        ],
+        [
+          "tracestate",
+          "rojo=one,congo=old"
+        ]
+      ],
+      "outgoing": [
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-1111111111111111-02"
+        ],
+        [
+          "tracestate",
+          "congo=new,rojo=one"
+        ]
+      ]
+    }
+  ]
+}
